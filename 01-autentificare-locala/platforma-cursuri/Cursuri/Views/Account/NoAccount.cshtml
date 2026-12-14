@@ -1,0 +1,15 @@
+@{
+    ViewData["Title"] = "No account";
+}
+
+<div class="card text-center p-5">
+    <h1 class="h4">No account on the course platform</h1>
+    <p>
+        Keycloak signed you in@(string.IsNullOrEmpty(ViewData["Who"] as string) ? "" : $" as {ViewData["Who"]}"),
+        but the course platform has no account for this identity, so no platform session was started.
+    </p>
+    <p class="mb-4">Accounts are created by the platform administrators; there is no self-registration.</p>
+    <div>
+        <a class="btn btn-outline-secondary" href="@ViewData["KeycloakLogout"]">Sign out of Keycloak</a>
+    </div>
+</div>
